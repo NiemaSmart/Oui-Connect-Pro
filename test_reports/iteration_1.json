@@ -1,0 +1,50 @@
+{
+  "summary": "Full backend + frontend review of Oui Connect Pro MVP. 19/19 pytest backend tests passing (auth, entreprises, opportunites matching+monthly cap+conclure, admin endpoints, meta). Frontend mobile flows verified: splash→login, admin login→accueil with Admin tab + 6 admin panels, visiteur paywall+blurred contacts, register with 9 UEMOA pays picker, pro opportunité creation. One minor UI bug (invalid Ionicons icon 'handshake' on accueil stat card) was identified and fixed by testing agent.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "accueil.tsx StatCard (Deals conclus)", "issue": "icon='handshake' is not a valid Ionicons name → rendered as '?' glyph on home screen. FIXED by testing agent to 'swap-horizontal'.", "testID": "n/a", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "global", "issues": ["Console warnings: 'shadow*' style props deprecated (use boxShadow) and 'props.pointerEvents' deprecated — dev-only warnings, not blocking."]}
+    ],
+    "react_native_issues": [
+      {"component": "package.json", "issue": "Expo compat notice: @react-native-picker/picker installed 2.11.4, expected 2.11.1. Not blocking but may surface on upgrades."}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/conftest.py",
+    "/app/backend/tests/test_meta.py",
+    "/app/backend/tests/test_auth.py",
+    "/app/backend/tests/test_entreprises.py",
+    "/app/backend/tests/test_opportunites.py",
+    "/app/backend/tests/test_admin.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Review UI warnings — shadow styles deprecated; migrate to boxShadow for future RN compat.",
+    "(Optional) Align @react-native-picker/picker to 2.11.1 per Expo recommendation.",
+    "Main agent may self-verify the icon fix on /accueil — the 'Deals conclus' card should now render a proper icon instead of '?'."
+  ],
+  "critical_code_review_comments": [
+    "server.py uses @app.on_event('startup') which is deprecated in favor of FastAPI lifespan — works in current version but should be migrated.",
+    "stats.nb_opportunites counts only statut != conclue (good). Admin has no monthly cap on opportunities (intentional per role check).",
+    "POST /api/entreprises updates existing entreprise in-place when user already has one — note: updating does NOT reset status to 'en_attente', which could be a security/UX concern if an approved entreprise is later edited.",
+    "entreprise_public hides contact info only for visiteur role; membre_business/pro/admin all see full contacts (matches spec).",
+    "Matching logic on POST /api/opportunites correctly skips notifying the creator himself; works across statut='actif' entreprises only."
+  ],
+  "updated_files": [
+    "/app/frontend/app/(tabs)/accueil.tsx (fixed invalid Ionicons handshake → swap-horizontal)",
+    "/app/backend/tests/* (new pytest suite)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "Re-ran /app/backend/seed_demo.py; admin auto-seeded on startup. Test suite also creates TEST_* users/entreprises which remain in DB.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend test suite is at /app/backend/tests/ and runs cleanly via `pytest /app/backend/tests/ -v`. BASE_URL read from /app/frontend/.env EXPO_PUBLIC_BACKEND_URL. Demo users: admin@ouiconnect.pro/AdminPro2026!, visiteur@demo.com/Demo2026!, business@demo.com/Demo2026!, pro@demo.com/Demo2026! (linked to Burkina Textile SARL). Re-seed any time with `python /app/backend/seed_demo.py`. UI testIDs present throughout: login-*, register-*, pays-option-*, qa-*, entreprise-card-*, admin-tab-*, push-*, banner-*, fees-*. TEST_* data may accumulate in DB between runs.",
+  "rca_of_issue": "Icon bug RCA: accueil.tsx used Ionicons name 'handshake' which belongs to FontAwesome icon sets, not Ionicons. React-native-vector-icons falls back to '?' glyph. Fix: replaced with valid Ionicons 'swap-horizontal'. Alternative valid choices: 'checkmark-done-circle', 'trending-up'. Main agent can pick a more semantically appropriate icon if desired."
+}
