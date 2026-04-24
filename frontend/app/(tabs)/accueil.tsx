@@ -93,7 +93,7 @@ export default function Accueil() {
         <Text style={styles.section}>L'écosystème en temps réel</Text>
         <View style={styles.statsGrid}>
           <StatCard icon="business" color={COLORS.primary} value={stats.nb_entreprises} label="Entreprises actives" />
-          <StatCard icon="swap-horizontal" color={COLORS.success} value={stats.nb_deals} label="Deals conclus" />
+          <StatCard icon="checkmark-done-circle" color={COLORS.success} value={stats.nb_deals} label="Deals conclus" />
           <StatCard icon="briefcase" color={COLORS.info} value={stats.nb_opportunites} label="Opportunités" />
           <StatCard icon="people" color={COLORS.warning} value={stats.nb_membres} label="Membres" />
         </View>
