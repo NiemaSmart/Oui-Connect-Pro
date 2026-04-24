@@ -1,0 +1,118 @@
+{
+  "theme": "light",
+  "archetype": "4 - Swiss & High-Contrast (Authority, Clarity, Truth)",
+  "rationale": "For 'Oui Connect Pro', a B2B premium platform targeting the formal business sector in the UEMOA/OHADA region, the design must exude trust, exclusivity, and professionalism. The interface adopts a clean, structured 'LinkedIn-style' approach, utilizing the deep red (#b11f20) to establish brand authority, highlight premium 'Pass Pro' features, and signal verified status.",
+  "colors": {
+    "primary": {
+      "DEFAULT": "#b11f20",
+      "hover": "#8f181a",
+      "light": "#fce9e9"
+    },
+    "trust_score": {
+      "low": "#6b7280",
+      "medium": "#f97316",
+      "high": "#22c55e"
+    },
+    "whatsapp": {
+      "DEFAULT": "#25D366",
+      "hover": "#1ebd5c"
+    },
+    "background": {
+      "DEFAULT": "#f8f9fa",
+      "card": "#ffffff",
+      "glass": "rgba(255, 255, 255, 0.8)"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#4b5563",
+      "muted": "#9ca3af"
+    },
+    "border": "#e5e7eb"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Outfit, sans-serif",
+      "body": "IBM Plex Sans, sans-serif"
+    },
+    "rules": {
+      "h1": "text-2xl sm:text-3xl font-bold tracking-tight text-gray-900",
+      "h2": "text-xl sm:text-2xl font-bold tracking-tight text-gray-800",
+      "h3": "text-lg sm:text-xl font-semibold text-gray-800",
+      "body": "text-base text-gray-700 leading-relaxed",
+      "labels": "text-xs font-semibold tracking-wider uppercase text-gray-500",
+      "trust_score": "text-lg font-black tracking-tighter"
+    }
+  },
+  "layout_spacing": {
+    "container": "max-w-md mx-auto sm:max-w-xl md:max-w-4xl lg:max-w-6xl w-full px-4",
+    "card": "bg-white rounded-xl border border-gray-200 p-5 shadow-sm",
+    "section_gap": "gap-6",
+    "buttons": "px-4 py-2 rounded-lg font-medium transition-colors duration-200 shadow-sm"
+  },
+  "components": {
+    "paywall": {
+      "style": "absolute inset-0 z-10 flex flex-col items-center justify-center bg-white/50 backdrop-blur-md rounded-xl p-6",
+      "button": "bg-[#b11f20] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#8f181a] shadow-lg flex items-center gap-2"
+    },
+    "trust_badge": {
+      "style": "inline-flex items-center justify-center px-3 py-1.5 rounded-full text-sm font-bold shadow-sm border",
+      "logic": "0-39: bg-gray-100 text-gray-700 border-gray-200 | 40-69: bg-orange-100 text-orange-700 border-orange-200 | 70-100: bg-green-100 text-green-700 border-green-200"
+    },
+    "certified_pro_badge": {
+      "style": "text-[#b11f20] bg-[#fce9e9] p-1.5 rounded-full inline-flex items-center shadow-sm",
+      "icon": "ShieldCheck"
+    },
+    "activity_badge": {
+      "style": "bg-blue-50 text-blue-700 border border-blue-200 px-2 py-1 rounded-md text-xs font-semibold uppercase tracking-wide"
+    },
+    "opportunity_card": {
+      "style": "bg-white border border-gray-200 rounded-xl p-5 shadow-sm flex flex-col gap-4 hover:shadow-md transition-shadow",
+      "whatsapp_button": "bg-[#25D366] text-white hover:bg-[#1ebd5c] flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-medium w-full mt-2"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      { "name": "Accueil", "icon": "Home" },
+      { "name": "Annuaire", "icon": "Users" },
+      { "name": "Opportunités", "icon": "Briefcase" },
+      { "name": "Mes Requêtes", "icon": "FolderKanban" },
+      { "name": "Profil", "icon": "UserCircle" }
+    ],
+    "style": "Fixed bottom navigation for mobile viewports (border-t border-gray-200 bg-white shadow-[0_-2px_10px_rgba(0,0,0,0.05)]), Sidebar or Top Nav for desktop administration."
+  },
+  "media": {
+    "images": [
+      {
+        "category": "promo_banner",
+        "url": "https://images.unsplash.com/photo-1694702740570-0a31ee1525c7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZ3xlbnwwfHx8fDE3NzcwMjc1Mjd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern office building suitable for Admin-controlled promo banner"
+      },
+      {
+        "category": "home_stats_background",
+        "url": "https://images.unsplash.com/photo-1744973055006-a1c7dd30da62?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMHBlb3BsZSUyMG1lZXRpbmclMjBhZnJpY2F8ZW58MHx8fHwxNzc3MDI3NTIyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Business meeting in Africa context to build trust and show networking"
+      },
+      {
+        "category": "user_avatar_member",
+        "url": "https://images.unsplash.com/photo-1645736594095-b9a4cabc1a7c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzl8MHwxfHNlYXJjaHwxfHxibGFjayUyMGJ1c2luZXNzbWFuJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc3MDI3NTI3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Standard professional member portrait placeholder"
+      },
+      {
+        "category": "user_avatar_pro",
+        "url": "https://images.pexels.com/photos/5060991/pexels-photo-5060991.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Premium 'Membre Pro' certified member portrait placeholder"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "You are building for a web/PWA environment mimicking a mobile app. Use a mobile-first layout (max-width containers with bottom navigation on small screens, centering the app frame on large screens if necessary, or utilizing a responsive layout).",
+    "Use standard JavaScript files (.js, .jsx) - NO TypeScript.",
+    "ALL User Interface text must be strictly in FRENCH.",
+    "Implement the directory ('Annuaire') with a strict paywall feature for 'Visiteur' roles: Contact info (email, phone, exact address) MUST be heavily blurred via 'backdrop-blur-md', overlaid with a 'Débloquer avec le Pass Pro' button CTA.",
+    "Explicitly display Trust Scores (0-100) on company/profile cards using the color coding: 0-39 (Gray), 40-69 (Orange), 70-100 (Green).",
+    "Use Lucide-react (or heroicons) for UI icons (Home, Users, Briefcase, FolderKanban, UserCircle, ShieldCheck).",
+    "Ensure the WhatsApp deep link in the 'Opportunités' section visually stands out (using #25D366 color) and links dynamically.",
+    "Admin Dashboard views should use a denser, data-heavy layout (Archetype 4) for KYC validation and stats management.",
+    "Mandatory: Add 'data-testid' to ALL interactive elements (buttons, inputs, tabs, modal triggers)."
+  ]
+}
